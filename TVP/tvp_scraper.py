@@ -84,11 +84,8 @@ def getDayInfo(broadcasts, matches, leagues, limit):
 			# take previous time
 			pass
 		title = broadcast.find_element(By.CSS_SELECTOR, '.epg-item__title').text
-		if ':' not in title or any(w in title for w in ['atmosfera', 'kibice', 'analityczna', 'ławka']): continue
-		if "Mundial 2026" in title.split(': ', 1)[-1]:
-			teams, league = title.split(': ', 1)
-		else:
-			league, teams = title.split(': ', 1)
+		if '.' not in title or any(w in title for w in ['atmosfera', 'kibice', 'analityczna', 'ławka']): continue
+		teams, league = title.rsplit('. ', 1)
 
 		if ' – ' in teams:
 			home, away = teams.split(' – ')
@@ -111,6 +108,7 @@ def getDayInfo(broadcasts, matches, leagues, limit):
 			'league': league,
 			'link': link
 			}
+
 		if (limit == 'lt' and int(time.split(':')[0]) < 6) or (limit == 'gt' and int(time.split(':')[0]) >= 6):
 			if league not in leagues:
 				leagues.append(league)
