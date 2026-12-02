@@ -14,8 +14,11 @@ from time import sleep
 
 def getMatches(custom_date):
 	options = webdriver.ChromeOptions()
-	# options.add_argument('--headless')
+	options.add_argument('--headless=new')
 	options.add_argument('--window-size=1920,1080')
+	options.add_argument(
+    "--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+	)
 	options.add_experimental_option('excludeSwitches', ['enable-logging'])
 	options.add_argument('log-level=3')
 	options.add_argument('--disable-search-engine-choice-screen')
@@ -27,12 +30,11 @@ def getMatches(custom_date):
 
 	wait = WebDriverWait(driver, 10)
 
-
 	cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
 	cookies.click()
 
 	# sleep(5)
-	wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '.schedule__schedule-container___24S6E')))
+	wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, '.schedule__schedule-container___24S6E')))
 	nextSportBtn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '.sports-filter__btn-style-right___2ll75')))
 	for x in range(5):
 		try:
