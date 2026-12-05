@@ -27,7 +27,7 @@ def getMatches(custom_date):
 	driver.get(url)
 
 	global wait
-	wait = WebDriverWait(driver, 10)
+	wait = WebDriverWait(driver, 30)
 
 	cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
 	cookies.click()
