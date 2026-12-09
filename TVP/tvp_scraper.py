@@ -86,7 +86,6 @@ def getDayInfo(broadcasts, matches, leagues, limit):
 		title = broadcast.find_element(By.CSS_SELECTOR, '.epg-item__title').text
 		if not any(d in title for d in [' – ', ' - ', ' –- ', ' -– ']): continue
 		if '.' not in title or any(w in title for w in ['atmosfera', 'kibice', 'analityczna', 'ławka']): continue
-		print(title)
 		teams, league = title.rsplit('. ', 1)
 
 		if ' – ' in teams:
