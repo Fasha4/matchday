@@ -1,6 +1,4 @@
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.service import Service as ChromeService
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -9,122 +7,107 @@ import json
 import pyperclip
 from time import sleep
 
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from common.config import load_config
+from common.browser import create_driver
+from common.models import create_match
+from common.renderer import render_matches
+
 def getMatches(custom_date):
-	options = webdriver.ChromeOptions()
-	options.add_argument('--headless')
-	options.add_argument('--window-size=1920,1080')
-	options.add_experimental_option('excludeSwitches', ['enable-logging'])
-	options.add_argument('log-level=3')
-	options.add_argument('--disable-search-engine-choice-screen')
-	driver = webdriver.Chrome(service=ChromeService(), options=options)
+	driver = create_driver()
 
 	url = "https://polsatboxgo.pl/live"
-	driver.get(url)
 
-	wait = WebDriverWait(driver, 10)
+	try:
+		driver.get(url)
 
-	cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
-	cookies.click()
+		wait = WebDriverWait(driver, 10)
 
-	days = driver.find_elements(By.CSS_SELECTOR, ".sc-deb9d733-0.ipSQOI")
-	for day in days:
-		# for i in range(5):
-		# 	try:
-		# 		day.find_element(By.CSS_SELECTOR, ".sc-yznkft-1.sc-yznkft-3.fizEVz.fcAvCw").click()
-		# 	except:
-		# 		pass
-		events = day.find_elements(By.CSS_SELECTOR, ".sc-f5c631f0-2")
-		try:
-			# Date after dot
-			date = day.find_element(By.CSS_SELECTOR, ".sc-ec8ec95b-2.fkBxWy")
-			date = datetime.datetime.strptime(date.text + str(datetime.date.today().year), '%d.%m%Y').date()
-		except:
-			# "Dzisiaj" or "Jutro"
-			date = day.find_element(By.CSS_SELECTOR, ".sc-ec8ec95b-1.VbqXH")
+		cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
+		cookies.click()
 
-			if date.text == "Dzisiaj":
-				date = datetime.date.today()
-			elif date.text == "Jutro":
-				date = datetime.date.today() + datetime.timedelta(days=1)
-
-		if date < datetime.date.fromisoformat(custom_date):
-			continue
-		elif date > datetime.date.fromisoformat(custom_date):
-			break
-
-		matches = []
-		leagues = []
-
-		for match in events:
-			time, league = match.find_element(By.XPATH, './/div[@class="sc-df9fa2a3-0 dDsCJD"]/span[@class="sc-bea9d972-0 kkvLmF"]').text.split(' • ')
-			time = (datetime.datetime.strptime(time, '%H:%M') + datetime.timedelta(minutes=10)).strftime('%H:%M')
+		days = driver.find_elements(By.CSS_SELECTOR, ".sc-deb9d733-0.ipSQOI")
+		for day in days:
+			# for i in range(5):
+			# 	try:
+			# 		day.find_element(By.CSS_SELECTOR, ".sc-yznkft-1.sc-yznkft-3.fizEVz.fcAvCw").click()
+			# 	except:
+			# 		pass
+			events = day.find_elements(By.CSS_SELECTOR, ".sc-f5c631f0-2")
 			try:
-				try:
-					home, away = match.find_element(By.XPATH, './/div[@class="sc-df9fa2a3-0 bTtVHP"]/span[@class="sc-df9fa2a3-1 eBDyun"]').text.split(' - ')
-				except Exception as e:
-					home, away = match.find_element(By.XPATH, './/div[@class="sc-df9fa2a3-0 bTtVHP"]/span[@class="sc-df9fa2a3-1 eBDyun"]').text.split(' – ')
-			except Exception as e:
+				# Date after dot
+				date = day.find_element(By.CSS_SELECTOR, ".sc-ec8ec95b-2.fkBxWy")
+				date = datetime.datetime.strptime(date.text + str(datetime.date.today().year), '%d.%m%Y').date()
+			except:
+				# "Dzisiaj" or "Jutro"
+				date = day.find_element(By.CSS_SELECTOR, ".sc-ec8ec95b-1.VbqXH")
+
+				if date.text == "Dzisiaj":
+					date = datetime.date.today()
+				elif date.text == "Jutro":
+					date = datetime.date.today() + datetime.timedelta(days=1)
+
+			if date < datetime.date.fromisoformat(custom_date):
 				continue
+			elif date > datetime.date.fromisoformat(custom_date):
+				break
 
-			if league not in leagues:
-				leagues.append(league)
+			matches = []
+			leagues = []
 
-			matches.append({
-				'home': home,
-				'away': away,
-				'time': time,
-				'league': league
-				})
+			for match in events:
+				time, league = match.find_element(By.XPATH, './/div[@class="sc-df9fa2a3-0 dDsCJD"]/span[@class="sc-bea9d972-0 kkvLmF"]').text.split(' • ')
+				time = (datetime.datetime.strptime(time, '%H:%M') + datetime.timedelta(minutes=10)).strftime('%H:%M')
+				try:
+					try:
+						home, away = match.find_element(By.XPATH, './/div[@class="sc-df9fa2a3-0 bTtVHP"]/span[@class="sc-df9fa2a3-1 eBDyun"]').text.split(' - ')
+					except Exception as e:
+						home, away = match.find_element(By.XPATH, './/div[@class="sc-df9fa2a3-0 bTtVHP"]/span[@class="sc-df9fa2a3-1 eBDyun"]').text.split(' – ')
+				except Exception as e:
+					continue
 
-	games = []
-	for event in leagues:
-		league = {
-			'name': event,
-			'matches': []
-			}
+				if league not in leagues:
+					leagues.append(league)
 
-		for match in matches:
-			if match["league"] == event:
-				league["matches"].append({
-					'home': match["home"],
-					'away': match["away"],
-					'time': match["time"]
-					})
-		games.append(league)
+				match = create_match(
+					home=home,
+					away=away,
+					time=time,
+					league=league
+					)
 
-	return games
+				matches.append(match)
+
+		games = []
+		for event in leagues:
+			league = {
+				'name': event,
+				'matches': []
+				}
+
+			for match in matches:
+				if match["league"] == event:
+					league["matches"].append({
+						'home': match["home"],
+						'away': match["away"],
+						'time': match["time"]
+						})
+			games.append(league)
+
+		return games
+
+	finally:
+		driver.quit()
 
 def show(matches, date):
-
-	output = ''
-	f = open('config.json', 'r', encoding='utf-8')
-	config = json.load(f)
-	f.close()
-
-	sort = [x["name_polsat"] for x in config["leagues"]]
-
-	for league in matches:
-		if league['name'] not in sort:
-			print("Dodaj", league['name'], "do configa")
-	matches = list(filter(lambda i: i['name'] in sort, matches))
-
-	matches = sorted(matches, key=lambda x: sort.index(x["name"]))
-	for league in matches:
-		new_league = next((sub for sub in config["leagues"] if sub["name_polsat"] == league["name"]), None)
-
-		if new_league["show"]:
-			output += r'<img class="aligncenter wp-image-' + str(new_league["wp_img"]) + r'" src="' + new_league["img"] + r'" alt="" width="' + str(new_league["img_w"]) + r'" height="' + str(new_league["img_h"]) + r'" />' + '\n'
-			output += r'<h2 style="text-align: center;"><span style="font-size: 18pt;"><strong>' + new_league["name_matchday"].upper() + r'</strong></span></h2>' + '\n'
-			for match in league["matches"]:
-				output += match["time"] + r' - <strong>' + match["home"].upper() + r' - ' +  match["away"].upper() + r'</strong>' + '\n'
-				output += r'<span style="font-size: 10pt;"><img class="emoji" role="img" draggable="false" src="https://s.w.org/images/core/emoji/14.0.0/svg/1f4fa.svg" alt="📺" /> '
-				output += r'Polsat Box Go'
-				output += r' <img class="emoji" role="img" draggable="false" src="https://s.w.org/images/core/emoji/14.0.0/svg/1f399.svg" alt="🎙" width="16" height="16" /> brak</span>' + '\n'
-				output += '\n'
-			if new_league["comm"]:
-				output += r'<span style="font-size: 10pt;"><em>' + new_league["comm"] + r'</em></span>' + '\n'
-				output += '\n'
-			output += r'<hr />' + '\n'
+	config = load_config(__file__)
+	output = render_matches(matches, date, config, "name_polsat", channel_name="PolsatBoxGo")
 	pyperclip.copy(output)
 
 if __name__ == '__main__':

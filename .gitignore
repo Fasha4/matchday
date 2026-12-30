@@ -1,3 +1,7 @@
 new/scraped
 *.vsdx
 /comm
+
+# Python
+__pycache__/
+*.pyc
