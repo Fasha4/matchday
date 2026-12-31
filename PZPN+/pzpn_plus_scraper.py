@@ -2,9 +2,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import ElementClickInterceptedException, ElementNotInteractableException, NoSuchElementException, TimeoutException, WebDriverException
-from datetime import datetime, timedelta, time
-import json
+from selenium.common.exceptions import NoSuchElementException, ElementClickInterceptedException, ElementNotInteractableException, TimeoutException, StaleElementReferenceException
+from datetime import datetime, timedelta
 import pyperclip
 from time import sleep
 
@@ -19,6 +18,9 @@ from common.config import load_config
 from common.browser import create_driver
 from common.models import create_match
 from common.renderer import render_matches
+from common.logging_utils import get_logger
+
+logger = get_logger("PZPN+")
 
 def getMatches(custom_date):
 
@@ -43,8 +45,14 @@ def getMatches(custom_date):
 			moreBtn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, ".MediaButton.MediaButton--transparent.MediaButton--middle")))
 			moreBtn.click()
 			sleep(1)
-		except:
-			pass
+		except TimeoutException:
+			logger.info("Przycisk 'Więcej' nie jest dostępny.")
+		except (
+			ElementClickInterceptedException,
+			ElementNotInteractableException,
+			StaleElementReferenceException,
+		) as error:
+			logger.warning("Nie udało się kliknąć przycisku 'Więcej': %s", type(error).__name__)
 
 		eventCards = driver.find_elements(By.CSS_SELECTOR, ".ListComponentItemFrame")
 
@@ -53,14 +61,23 @@ def getMatches(custom_date):
 
 
 		for i in range(len(eventCards)):
+
+			detail_opened = False
+
 			try:
 				if i != 0:
 					try:
 						moreBtn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, ".MediaButton.MediaButton--transparent.MediaButton--middle")))
 						moreBtn.click()
 						sleep(1)
-					except:
-						pass
+					except TimeoutException:
+						logger.info("Przycisk 'Więcej' nie jest dostępny.")
+					except (
+						ElementClickInterceptedException,
+						ElementNotInteractableException,
+						StaleElementReferenceException,
+					) as error:
+						logger.warning("Nie udało się kliknąć przycisku 'Więcej': %s", type(error).__name__)
 
 					wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".ListComponentItemFrame")))
 					eventCards = driver.find_elements(By.CSS_SELECTOR, ".ListComponentItemFrame")
@@ -70,12 +87,12 @@ def getMatches(custom_date):
 				sleep(0.3)
 
 				eventCards[i].click()
+				detail_opened = True
 
 				wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".start-date")))
 				date = datetime.strptime(driver.find_element(By.CSS_SELECTOR, ".start-date").text, "%d.%m.%Y")
 
 				if date < today:
-					driver.back()
 					continue
 				elif date > today:
 					break
@@ -84,7 +101,7 @@ def getMatches(custom_date):
 				details.click()
 				try:
 					comm = driver.find_element(By.CSS_SELECTOR, ".MediaPeople__director").text.split(': ')[-1]
-				except:
+				except NoSuchElementException:
 					comm = ''
 
 				teams = driver.find_elements(By.CSS_SELECTOR, ".MatchTeamHeader__name")
@@ -107,10 +124,13 @@ def getMatches(custom_date):
 
 				matches.append(match)
 
-				driver.back()
-			except:
-				driver.back()
+			except Exception as error:
+				logger.error("Błąd podczas przetwarzania meczu {i + 1}: %s: %s", type(error).__name__, error)
 				continue
+
+			finally:
+				if detail_opened:
+					driver.back()
 
 		games = []
 

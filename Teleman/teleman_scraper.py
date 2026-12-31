@@ -1,10 +1,7 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import ElementClickInterceptedException, ElementNotInteractableException, NoSuchElementException, TimeoutException, WebDriverException
 from datetime import datetime, timedelta
-import json
 import pyperclip
 
 import sys
@@ -146,7 +143,7 @@ def reduce_channels(games):
 
 def show(matches, date):
 	config = load_config(__file__)
-	output = render_matches(matches, date, config, "name_teleman")
+	output = render_matches(matches, date, config, "name_teleman", use_match_channel=True)
 	pyperclip.copy(output)
 
 

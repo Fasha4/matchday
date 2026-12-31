@@ -1,10 +1,8 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.common.exceptions import ElementClickInterceptedException, ElementNotInteractableException, NoSuchElementException, TimeoutException, WebDriverException
-from webdriver_manager.chrome import ChromeDriverManager
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from datetime import datetime, timedelta
 from time import sleep
-import json
 import pyperclip
 
 import sys
@@ -18,6 +16,9 @@ from common.config import load_config
 from common.browser import create_driver
 from common.models import create_match
 from common.renderer import render_matches
+from common.logging_utils import get_logger
+
+logger = get_logger("OneFootball")
 
 def getMatches(custom_date):
 
@@ -35,25 +36,11 @@ def getMatches(custom_date):
 		leagues = []
 
 		try:
-			matches, leagues = getDayInfo(elements, matches, leagues, 'gt')
+			matches, leagues = getDayInfo(elements, matches, leagues)
 		except TimeoutException:
-			print("[INFO] Brak meczów dnia", custom_date)
+			logger.info("Brak meczów dnia %s", custom_date)
 		except Exception as e:
-			print(e)
-
-		try:
-			tomorrow = datetime.fromisoformat(custom_date) + timedelta(days=1)
-			url = "https://onefootball.com/en/matches?date=" + str(tomorrow.date()) + "&only_watchable=true"
-			goToNewSite(url)
-
-			elements = driver.find_elements(By.CSS_SELECTOR, ".xpaLayoutContainerFullWidth--matchCardsList")
-			matches, leagues = getDayInfo(elements, matches, leagues, 'lt')
-		except NoSuchElementException:
-			print("[INFO] Brak meczów dnia", str(tomorrow.date()))
-		except Exception as e:
-			print(e)
-
-		driver.quit()
+			logger.error("Error: %s", e)
 
 		games = []
 
@@ -79,8 +66,7 @@ def getMatches(custom_date):
 		driver.quit()
 
 
-# limit: gt -> >= 6:00, lt -> < 6:00
-def getDayInfo(elements, matches, leagues, limit):
+def getDayInfo(elements, matches, leagues):
 	for country in elements:
 		broadcasts = country.find_elements(By.CSS_SELECTOR, ".G0vUha_matchCard")
 		league = country.find_element(By.CSS_SELECTOR, ".title-6-bold._99fEwq_leftAlign").text
@@ -103,11 +89,10 @@ def getDayInfo(elements, matches, leagues, limit):
 				link=link
 				)
 
-			if (limit == 'lt' and int(time.split(':')[0]) < 6) or (limit == 'gt' and int(time.split(':')[0]) >= 6):
-				if league not in leagues:
-					leagues.append(league)
+			if league not in leagues:
+				leagues.append(league)
 
-				matches.append(match)
+			matches.append(match)
 
 	return matches, leagues
 

@@ -3,78 +3,49 @@
 		{
 			"name_dazn": "Jupiler Pro League",
 			"name_matchday": "Jupiler Pro League",
-			"img": "https://matchday.pl/wp-content/uploads/2023/05/Belgianproleague-300x120.png",
-			"img_w": 212,
-			"img_h": 85,
-			"wp_img": 2040,
 			"lang": "angielski",
-			"comm": "Transmisje płatne",
+			"show": true
+		},
+		{
+			"name_dazn": "LALIGA Hypermotion",
+			"name_matchday": "LALIGA Hypermotion",
+			"lang": "angielski",
 			"show": true
 		},
 		{
 			"name_dazn": "National League",
-			"name_matchday": "National League (5. poziom)",
-			"img": "https://matchday.pl/wp-content/uploads/2026/01/Enterprise-National-League-Colour-Badged-300x208.png",
-			"img_w": 144,
-			"img_h": 100,
-			"wp_img": 25398,
+			"name_matchday": "National League - 5 poziom rozgrywkowy",
 			"lang": "angielski",
-			"comm": "Transmisje płatne",
 			"show": true
 		},
 		{
 			"name_dazn": "National League South",
-			"name_matchday": "National League South (6. poziom)",
-			"img": "https://matchday.pl/wp-content/uploads/2026/01/Enterprise-National-League-Colour-Badged-300x208.png",
-			"img_w": 144,
-			"img_h": 100,
-			"wp_img": 25398,
+			"name_matchday": "National League South - 6 poziom rozgrywkowy",
 			"lang": "angielski",
-			"comm": "Transmisje płatne",
 			"show": true
 		},
 		{
 			"name_dazn": "FIFA Women's Series",
 			"name_matchday": "FIFA Women's Series 2026",
-			"img": "https://matchday.pl/wp-content/uploads/2024/01/FIFA-Logo-300x169.png",
-			"img_w": 155,
-			"img_h": 87,
-			"wp_img": 6341,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		},
 		{
 			"name_dazn": "Liga F Moeve",
 			"name_matchday": "Liga F",
-			"img": "https://matchday.pl/wp-content/uploads/2024/01/Liga-F.png",
-			"img_w": 96,
-			"img_h": 96,
-			"wp_img": 6312,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		},
 		{
 			"name_dazn": "Serie A Women",
 			"name_matchday": "Serie A Women",
-			"img": "https://matchday.pl/wp-content/uploads/2026/04/serie_a_women-300x300.png",
-			"img_w": 100,
-			"img_h": 100,
-			"wp_img": 25420,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		},
 		{
 			"name_dazn": "Coppa Italia Women",
 			"name_matchday": "Puchar Włoch Kobiet",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/FIGC_Coppa_Italia_Femminile_2020-300x300.png",
-			"img_w": 100,
-			"img_h": 100,
-			"wp_img": 6708,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		}
 	]

@@ -1,10 +1,8 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import ElementClickInterceptedException, ElementNotInteractableException, NoSuchElementException, TimeoutException, WebDriverException
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from datetime import datetime, timedelta
-import json
 import pyperclip
 
 import sys
@@ -18,6 +16,9 @@ from common.config import load_config
 from common.browser import create_driver
 from common.models import create_match
 from common.renderer import render_matches
+from common.logging_utils import get_logger
+
+logger = get_logger("TVP")
 
 def getMatches(custom_date):
 
@@ -59,7 +60,7 @@ def getMatches(custom_date):
 					elif datetime.strptime(date, "%d %m %Y") == tomorrow:
 						matches, leagues = getDayInfo(broadcasts, matches, leagues, 'lt')
 				except TimeoutException:
-					print("[INFO] Brak meczów dnia", custom_date)
+					logger.info("Brak meczów dnia %s", custom_date)
 
 		games = []
 
@@ -87,12 +88,26 @@ def getMatches(custom_date):
 
 # limit: gt -> >= 6:00, lt -> < 6:00
 def getDayInfo(broadcasts, matches, leagues, limit):
+
+	previous_time = None
+
 	for broadcast in broadcasts:
 		try:
-			time = broadcast.find_element(By.CSS_SELECTOR, '.epg-item__hour').text
-		except:
+			current_time = broadcast.find_element(By.CSS_SELECTOR, '.epg-item__hour').text
+
+			if current_time:
+				previous_time = current_time
+
+		except NoSuchElementException:
 			# take previous time
 			pass
+
+		if previous_time is None:
+			logger.warning("Brak godziny dla pierwszego wpisu. Pomijam wpis.")
+			continue
+
+		time = previous_time
+
 		title = broadcast.find_element(By.CSS_SELECTOR, '.epg-item__title').text
 		if not any(d in title for d in [' – ', ' - ', ' –- ', ' -– ']): continue
 		if '. ' not in title or any(w in title for w in ['atmosfera', 'kibice', 'analityczna', 'ławka']): continue
@@ -108,9 +123,6 @@ def getDayInfo(broadcasts, matches, leagues, limit):
 			continue
 		link = broadcast.get_attribute("href")
 
-		league = league
-		if league not in leagues:
-			leagues.append(league)
 
 		match = create_match(
 			home=home,
@@ -131,7 +143,7 @@ def getDayInfo(broadcasts, matches, leagues, limit):
 
 def show(matches, date):
 	config = load_config(__file__)
-	output = render_matches(matches, date, config, "name_TVP", channel_name="sport.tvp.pl")
+	output = render_matches(matches, date, config, "name_tvp", channel_name="sport.tvp.pl")
 	pyperclip.copy(output)
 
 

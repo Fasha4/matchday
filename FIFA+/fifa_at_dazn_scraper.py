@@ -3,7 +3,7 @@ from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import NoSuchElementException, TimeoutException
+from selenium.common.exceptions import NoSuchElementException, ElementClickInterceptedException, ElementNotInteractableException, TimeoutException, StaleElementReferenceException
 from selenium.webdriver.common.action_chains import ActionChains
 from datetime import datetime, timedelta
 import json
@@ -21,11 +21,14 @@ from common.config import load_config
 from common.browser import create_driver
 from common.models import create_match
 from common.renderer import render_matches
+from common.logging_utils import get_logger
+
+logger = get_logger("FIFA+ DAZN")
 
 def getMatches(custom_date):
 
 	global driver
-	driver = create_driver()
+	driver = create_driver(user_agent=True)
 
 	url = "https://www.dazn.com/en-PL/competition/Competition:50kvbmxi5r9amj2e39hznggqj?tab=schedule"
 
@@ -35,8 +38,17 @@ def getMatches(custom_date):
 		global wait
 		wait = WebDriverWait(driver, 90)
 
-		cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
-		cookies.click()
+		try:
+			cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
+			cookies.click()
+		except (
+				TimeoutException,
+				ElementClickInterceptedException,
+				ElementNotInteractableException,
+				StaleElementReferenceException,
+			) as error:
+				logger.warning("Próba wciśnięcia banera Cookies nie powiodła się:%s", type(error).__name__)
+
 
 		matches = []
 		leagues = []
@@ -45,17 +57,9 @@ def getMatches(custom_date):
 			day = wait.until(EC.element_to_be_clickable((By.XPATH, './/div[@title="' + custom_date + '"]')))
 			sleep(3)
 			day.click()
-			matches, leagues = getDayInfo(matches, leagues, 'gt')
+			matches, leagues = getDayInfo(matches, leagues)
 		except TimeoutException:
-			print("[INFO] Brak meczów dnia", custom_date)
-
-		try:
-			tomorrow = datetime.fromisoformat(custom_date) + timedelta(days=1)
-			next_day = driver.find_element(By.XPATH, './/div[@title="' + str(tomorrow.date()) + '"]')
-			next_day.click()
-			matches, leagues = getDayInfo(matches, leagues, 'lt')
-		except NoSuchElementException:
-			print("[INFO] Brak meczów dnia", str(tomorrow.date()))
+			logger.info("Brak meczów dnia %s", custom_date)
 
 
 		games = []
@@ -81,8 +85,7 @@ def getMatches(custom_date):
 		driver.quit()
 
 
-# limit: gt -> >= 6:00, lt -> < 6:00
-def getDayInfo(matches, leagues, limit):
+def getDayInfo(matches, leagues):
 	wait.until(EC.visibility_of_element_located((By.TAG_NAME, 'article')))
 	broadcasts = driver.find_elements(By.TAG_NAME, 'article')
 
@@ -104,11 +107,10 @@ def getDayInfo(matches, leagues, limit):
 		if match in matches:
 			continue
 		else:
-			if (limit == 'lt' and int(time.split(':')[0]) < 6) or (limit == 'gt' and int(time.split(':')[0]) >= 6):
-				if league not in leagues:
-					leagues.append(league)
+			if league not in leagues:
+				leagues.append(league)
 
-				matches.append(match)
+			matches.append(match)
 
 	return matches, leagues
 

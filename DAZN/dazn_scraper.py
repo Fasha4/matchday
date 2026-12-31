@@ -3,13 +3,7 @@ from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import (
-    NoSuchElementException,
-    TimeoutException,
-    ElementClickInterceptedException,
-    ElementNotInteractableException,
-    StaleElementReferenceException,
-)
+from selenium.common.exceptions import NoSuchElementException, ElementClickInterceptedException, ElementNotInteractableException, TimeoutException, StaleElementReferenceException
 from selenium.webdriver.common.action_chains import ActionChains
 from datetime import datetime, timedelta
 import pyperclip
@@ -26,11 +20,14 @@ from common.config import load_config
 from common.browser import create_driver
 from common.models import create_match
 from common.renderer import render_matches
+from common.logging_utils import get_logger
+
+logger = get_logger("DAZN")
 
 def getMatches(custom_date):
 
 	global driver
-	driver = create_driver()
+	driver = create_driver(user_agent+True)
 
 	url = "https://www.dazn.com/en-PL/schedule"
 	try:
@@ -42,12 +39,12 @@ def getMatches(custom_date):
 			cookies = wait.until(EC.element_to_be_clickable((By.ID, "onetrust-reject-all-handler")))
 			cookies.click()
 		except (
-		        TimeoutException,
-		        ElementClickInterceptedException,
-		        ElementNotInteractableException,
-		        StaleElementReferenceException,
-		    ) as error:
-		        print(f"[WARN] DAZN: Próba wciśnięcia banera Cookies nie powiodła się: {type(error).__name__}")
+				TimeoutException,
+				ElementClickInterceptedException,
+				ElementNotInteractableException,
+				StaleElementReferenceException,
+			) as error:
+				logger.warning("Próba wciśnięcia banera Cookies nie powiodła się:%s", type(error).__name__)
 
 
 		# sleep(5)
@@ -61,17 +58,12 @@ def getMatches(custom_date):
 				football_filter.click()
 				break
 			except (
-		        TimeoutException,
-		        ElementClickInterceptedException,
-		        ElementNotInteractableException,
-		        StaleElementReferenceException,
-		    ) as error:
-		        print(
-		            f"[WARN] DAZN: Próba {attempt}/5 "
-		            f"wybrania filtra Football nie powiodła się: "
-		            f"{type(error).__name__}"
-		        )
-
+				TimeoutException,
+				ElementClickInterceptedException,
+				ElementNotInteractableException,
+				StaleElementReferenceException,
+			) as error:
+				logger.warning("Próba %s/5 wybrania filtra Football nie powiodła się: %s", attempt, type(error).__name__)
 		else:
 			raise RuntimeError("DAZN: Nie udało się wybrać filtra Football po 5 próbach.")
 
@@ -84,15 +76,7 @@ def getMatches(custom_date):
 			day = wait.until(EC.visibility_of_element_located((By.XPATH, './/section[@date="' + custom_date + '"]')))
 			matches, leagues = getDayInfo(day, matches, leagues, 'gt')
 		except TimeoutException:
-			print("[INFO] Brak meczów dnia", custom_date)
-
-		try:
-			tomorrow = datetime.fromisoformat(custom_date) + timedelta(days=1)
-			next_day = driver.find_element(By.XPATH, './/section[@date="' + str(tomorrow.date()) + '"]')
-			matches, leagues = getDayInfo(next_day, matches, leagues, 'lt')
-		except NoSuchElementException:
-			print("[INFO] Brak meczów dnia", str(tomorrow.date()))
-
+			logger.info("Brak meczów dnia %s", custom_date)
 
 		games = []
 
@@ -118,7 +102,6 @@ def getMatches(custom_date):
 		driver.quit()
 
 
-# limit: gt -> >= 6:00, lt -> < 6:00
 def getDayInfo(day, matches, leagues, limit):
 	nextBtn = day.find_element(By.CSS_SELECTOR, ".custom-swiper-button-next")
 
@@ -150,11 +133,10 @@ def getDayInfo(day, matches, leagues, limit):
 			if match in matches:
 				continue
 			else:
-				if (limit == 'lt' and int(time.split(':')[0]) < 6) or (limit == 'gt' and int(time.split(':')[0]) >= 6):
-					if league not in leagues:
-						leagues.append(league)
+				if league not in leagues:
+					leagues.append(league)
 
-					matches.append(match)
+				matches.append(match)
 
 		if nextBtn.is_enabled():
 			nextBtn.click()

@@ -1,242 +1,155 @@
 {
-	"leagues": [
-		{
-			"name_onefoot": "Austrian Bundesliga",
-			"name_matchday": "Admiral Bundesliga",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/Admiral_Bundesliga-178x300.png",
-			"img_w": 59,
-			"img_h": 100,
-			"wp_img": 6768,
-			"lang": "brak",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Super League",
-			"name_matchday": "Swiss Super League",
-			"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Credit_Suisse_Super_League_Logo_2021.svg/1024px-Credit_Suisse_Super_League_Logo_2021.svg.png",
-			"img_w": 112,
-			"img_h": 100,
-			"wp_img": 6768,
-			"lang": "brak",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Superligaen",
-			"name_matchday": "Superligaen",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/Superliga-300x263.png",
-			"img_w": 114,
-			"img_h": 100,
-			"wp_img": 6864,
-			"lang": "brak",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Niké Liga",
-			"name_matchday": "Slovak Nike Liga",
-			"img": "https://matchday.pl/wp-content/uploads/2023/11/NIKELIGA-300x300.png",
-			"img_w": 85,
-			"img_h": 85,
-			"wp_img": 5071,
-			"lang": "brak",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Tonybet Virsliga",
-			"name_matchday": "Virsliga",
-			"img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Tonybet_Virsl%C4%ABga_logo.svg/1920px-Tonybet_Virsl%C4%ABga_logo.svg.png",
-			"img_w": 162,
-			"img_h": 80,
-			"wp_img": 7419,
-			"lang": "łotweski",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "VBET Ukrainian Premier League",
-			"name_matchday": "Premier Liha",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/Ukrainian_Premier_League-213x300.png",
-			"img_w": 71,
-			"img_h": 100,
-			"wp_img": 7147,
-			"lang": "angielski",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Kazakhstan Premier League",
-			"name_matchday": "Premjer Ligasy",
-			"img": "https://matchday.pl/wp-content/uploads/2023/06/Kazakh_Premier_League.png",
-			"img_w": 100,
-			"img_h": 100,
-			"wp_img": 2466,
-			"lang": "kazachski",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Kazakhstan Cup",
-			"name_matchday": "Kazachstan Kubogy",
-			"img": "https://matchday.pl/wp-content/uploads/2023/06/Kazakh_Premier_League.png",
-			"img_w": 100,
-			"img_h": 100,
-			"wp_img": 2466,
-			"lang": "kazachski",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Veikkausliiga",
-			"name_matchday": "Veikkausliiga",
-			"img": "https://upload.wikimedia.org/wikipedia/de/b/b5/Veikkausliiga_Logo.svg",
-			"img_w": 162,
-			"img_h": 80,
-			"wp_img": 8487,
-			"lang": "brak",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Besta-deild karla",
-			"name_matchday": "Besta-deild karla",
-			"img": "https://upload.wikimedia.org/wikipedia/commons/9/9b/BestaLeague.png",
-			"img_w": 201,
-			"img_h": 85,
-			"wp_img": 8489,
-			"lang": "islandzki",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "NIFL Premiership",
-			"name_matchday": "NIFL Premiership",
-			"img": "https://matchday.pl/wp-content/uploads/2024/03/Northern_Ireland_Football_League-225x300.png",
-			"img_w": 75,
-			"img_h": 100,
-			"wp_img": 7728,
-			"lang": "angielski",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Eliteserien",
-			"name_matchday": "Eliteserien",
-			"img": "https://matchday.pl/wp-content/uploads/2024/03/Eliteserien_logo.svg_-300x180.png",
-			"img_w": 167,
-			"img_h": 100,
-			"wp_img": 8060,
-			"lang": "brak",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Liga BBVA MX",
-			"name_matchday": "Liga MX",
-			"img": "https://matchday.pl/wp-content/uploads/2025/04/MX_logo-1024x807.png",
-			"img_w": 127,
-			"img_h": 100,
-			"wp_img": 15602,
-			"lang": "brak",
-			"comm": "Transmisje płatne",
-			"show": true
-		},		{
-			"name_onefoot": "K League 1",
-			"name_matchday": "K League 1",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/K_League_1-1-245x300.png",
-			"img_w": 82,
-			"img_h": 100,
-			"wp_img": 7315,
-			"lang": "angielski",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Indian Super League",
-			"name_matchday": "Indian Super League",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/Indian_Super_League_logo-300x295.png",
-			"img_w": 102,
-			"img_h": 100,
-			"wp_img": 6564,
-			"lang": "angielski",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "3. Liga",
-			"name_matchday": "3 Liga Niemiecka",
-			"img": "https://matchday.pl/wp-content/uploads/2025/07/3._Liga_logo_2019.svg_-292x300.png",
-			"img_w": 97,
-			"img_h": 100,
-			"wp_img": 11726,
-			"lang": "niemiecki",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Serie C",
-			"name_matchday": "Serie C",
-			"img": "https://matchday.pl/wp-content/uploads/2024/02/Serie-C.png",
-			"img_w": 70,
-			"img_h": 100,
-			"wp_img": 7101,
-			"lang": "włoski",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "Regionalliga Südwest",
-			"name_matchday": "Regionalliga Südwest",
-			"img": "https://matchday.pl/wp-content/uploads/2024/07/Regionalliga_Suedwest_Logo-212x300.png",
-			"img_w": 71,
-			"img_h": 100,
-			"wp_img": 10733,
-			"lang": "niemiecki",
-			"comm": "Transmisje płatne",
-			"show": true
-		},
-		{
-			"name_onefoot": "MLS NEXT Pro",
-			"name_matchday": "MLS NEXT Pro",
-			"img": "https://matchday.pl/wp-content/uploads/2025/07/MLS_Next_Pro_logo.png",
-			"img_w": 153,
-			"img_h": 100,
-			"wp_img": 11720,
-			"lang": "angielski",
-			"comm": "",
-			"show": true
-		},
-		{
-			"name_onefoot": "Club Friendly Games",
-			"name_matchday": "Mecze Towarzyskie",
-			"img": "https://futbol.pl/images/fifa.png",
-			"img_w": 115,
-			"img_h": 100,
-			"wp_img": 6341,
-			"lang": "angielski",
-			"comm": "",
-			"show": true
-		}
-	],
-	"translate": {
-		"Obolon' Kyiv": "Obołoń Kijów",
-		"Minai": "FK Minaj",
-		"A Lustenau": "Austria Lustenau",
-		"WAC": "Wolfsberger AC",
-		"Austria Vienna": "Austria Wiedeń",
-		"Rapid Vienna": "Rapid Wiedeń",
-		"ÍA": "ÍA AKRANES",
-		"Fram": "FRAM",
-		"KR": "KR REYKJAVIK",
-		"FH": "FH HAFNARFJORDUR",
-		"Víkingur R": "VIKINGUR REYKJAVIK",
-		"Breidablik": "BREIDABLIK",
-		"Stjarnan": "STJARNAN",
-		"IF Vestri": "IF VESTRI",
-		"HK Kopavogur": "HK KOPAVOGUR",
-		"Fylkir Reykjavik": "FYLKIR REYKJAVIK",
-		"KA": "KA Akureyri"
-	}
+  "leagues": [
+    {
+      "name_onefoot": "Bundesliga",
+      "name_matchday": "Bundesliga",
+      "lang": "brak",
+      "show": false
+    },
+    {
+      "name_onefoot": "Austrian Bundesliga",
+      "name_matchday": "Admiral Bundesliga",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "Super League",
+      "name_matchday": "Swiss Super League",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "Superligaen",
+      "name_matchday": "Superligaen",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "Niké Liga",
+      "name_matchday": "Slovak Nike Liga",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "Tonybet Virsliga",
+      "name_matchday": "Virsliga",
+      "lang": "łotweski",
+      "show": true
+    },
+    {
+      "name_onefoot": "VBET Ukrainian Premier League",
+      "name_matchday": "Premier Liha",
+      "lang": "angielski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Kazakhstan Premier League",
+      "name_matchday": "Premjer Ligasy",
+      "lang": "kazachski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Kazakhstan Cup",
+      "name_matchday": "Kazachstan Kubogy",
+      "lang": "kazachski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Veikkausliiga",
+      "name_matchday": "Veikkausliiga",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "Besta-deild karla",
+      "name_matchday": "Besta-deild karla",
+      "lang": "islandzki",
+      "show": true
+    },
+    {
+      "name_onefoot": "NIFL Premiership",
+      "name_matchday": "NIFL Premiership",
+      "lang": "angielski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Eliteserien",
+      "name_matchday": "Eliteserien",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "Liga BBVA MX",
+      "name_matchday": "Liga MX",
+      "lang": "brak",
+      "show": true
+    },
+    {
+      "name_onefoot": "K League 1",
+      "name_matchday": "K League 1",
+      "lang": "angielski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Indian Super League",
+      "name_matchday": "Indian Super League",
+      "lang": "angielski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Serie BKT",
+      "name_matchday": "Serie B",
+      "lang": "włoski",
+      "show": true
+    },
+    {
+      "name_onefoot": "3. Liga",
+      "name_matchday": "3 Liga Niemiecka",
+      "lang": "niemiecki",
+      "show": true
+    },
+    {
+      "name_onefoot": "Serie C",
+      "name_matchday": "Serie C",
+      "lang": "włoski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Regionalliga Südwest",
+      "name_matchday": "Regionalliga Südwest",
+      "lang": "niemiecki",
+      "show": true
+    },
+    {
+      "name_onefoot": "MLS NEXT Pro",
+      "name_matchday": "MLS NEXT Pro",
+      "lang": "angielski",
+      "show": true
+    },
+    {
+      "name_onefoot": "Club Friendly Games",
+      "name_matchday": "Mecze Towarzyskie",
+      "lang": "angielski",
+      "show": true
+    }
+  ],
+  "translate": {
+    "Obolon' Kyiv": "Obołoń Kijów",
+    "Minai": "FK Minaj",
+    "A Lustenau": "Austria Lustenau",
+    "WAC": "Wolfsberger AC",
+    "Austria Vienna": "Austria Wiedeń",
+    "Rapid Vienna": "Rapid Wiedeń",
+    "ÍA": "ÍA AKRANES",
+    "Fram": "FRAM",
+    "KR": "KR REYKJAVIK",
+    "FH": "FH HAFNARFJORDUR",
+    "Víkingur R": "VIKINGUR REYKJAVIK",
+    "Breidablik": "BREIDABLIK",
+    "Stjarnan": "STJARNAN",
+    "IF Vestri": "IF VESTRI",
+    "HK Kopavogur": "HK KOPAVOGUR",
+    "Fylkir Reykjavik": "FYLKIR REYKJAVIK",
+    "KA": "KA Akureyri"
+  }
 }

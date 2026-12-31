@@ -3,34 +3,19 @@
 		{
 			"name_apple": "MLS",
 			"name_matchday": "Major League Soccer",
-			"img": "https://matchday.pl/wp-content/uploads/2026/05/Major_League_Soccer_logo-284x300.png",
-			"img_w": 95,
-			"img_h": 100,
-			"wp_img": 4567,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		},
 		{
 			"name_apple": "U.S. Open Cup",
 			"name_matchday": "Puchar USA",
-			"img": "https://matchday.pl/wp-content/uploads/2025/07/U.S._Open_Cup_logo.png",
-			"img_w": 98,
-			"img_h": 100,
-			"wp_img": 11721,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		},
 		{
 			"name_apple": "MLS NEXT PRO",
 			"name_matchday": "MLS NEXT Pro",
-			"img": "https://matchday.pl/wp-content/uploads/2025/07/MLS_Next_Pro_logo.png",
-			"img_w": 153,
-			"img_h": 100,
-			"wp_img": 11720,
 			"lang": "angielski",
-			"comm": "",
 			"show": true
 		}
 	],

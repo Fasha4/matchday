@@ -1,6 +1,7 @@
 new/scraped
 *.vsdx
 /comm
+*_old.json
 
 # Python
 __pycache__/
